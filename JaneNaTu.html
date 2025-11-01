@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jaane Na Tu Lyrics Animation</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Sacramento&display=swap");
+
+    /* 🎇 Background animation */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top left, #0f0f0f, #1a1a1a, #000);
+      background-size: 200% 200%;
+      animation: gradientMove 10s ease-in-out infinite;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🎵 Title Styling */
+    h1 {
+      font-family: "Sacramento", cursive;
+      font-size: 3rem;
+      color: #ffde59;
+      text-shadow: 0 0 15px #ffd700, 0 0 35px #ffae00, 0 0 60px #ff8400;
+      animation: pulse 2.5s infinite ease-in-out;
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); text-shadow: 0 0 15px #ffd700, 0 0 35px #ffae00; }
+      50% { transform: scale(1.05); text-shadow: 0 0 25px #ffea00, 0 0 60px #ffae00; }
+    }
+
+    /* 🪞 Lyrics Panel */
+    #lyrics {
+      font-size: 1.4rem;
+      text-align: center;
+      white-space: pre-wrap;
+      line-height: 1.9;
+      width: 85%;
+      max-width: 700px;
+      padding: 30px 25px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 25px rgba(255, 223, 0, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
+      color: #fff;
+      animation: fadeIn 2s ease forwards;
+      transition: all 0.3s ease;
+    }
+
+    #lyrics:hover {
+      box-shadow: 0 0 30px rgba(255, 204, 0, 0.4), inset 0 0 15px rgba(255, 255, 255, 0.15);
+      transform: scale(1.02);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ✨ Cursor */
+    .cursor {
+      display: inline-block;
+      width: 12px;
+      height: 24px;
+      background: #ffcc00;
+      margin-left: 4px;
+      border-radius: 3px;
+      box-shadow: 0 0 15px #ffcc00, 0 0 25px #ffae00;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    /* 💫 Floating Particles */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 204, 0, 0.5);
+      animation: floatUp 8s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+      30% { opacity: 0.8; }
+      100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.9rem;
+      color: #aaa;
+      opacity: 0.7;
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎶 Jaane Na Tu 🎶</h1>
+  <div id="lyrics"><span class="cursor"></span></div>
+  <footer>✨ Animated Lyrics by Aditya ✨</footer>
+
+  <script>
+    const lyrics = [
+      "Jaane naa tu",
+      "Ke tera kitna khayal main karun",
+      "Ishq mein hoon toh phir",
+      "Itne sawaal kyu karun",
+      "(karun.....)",
+      "Chedkhaaniyaan",
+      "Haan haan",
+      "Nazrein teri karti yahaan",
+      "Ittar saa tu",
+      "Haan haan",
+      "Mujhme hi fir ghul sa gaya",
+      "Aaja maahi",
+      "Aaja mahi"
+    ];
+
+    const delays = [1000, 1400, 1350, 1300, 1300, 1600];
+    const lineDelayDefault = 900;
+    const typeSpeed = 60;
+    const cursor = document.querySelector(".cursor");
+
+    // Floating particles for dreamy vibe 🌟
+    for (let i = 0; i < 25; i++) {
+      const particle = document.createElement("div");
+      const size = Math.random() * 6 + 2;
+      particle.classList.add("particle");
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.left = `${Math.random() * 100}vw`;
+      particle.style.animationDuration = `${6 + Math.random() * 5}s`;
+      particle.style.animationDelay = `${Math.random() * 5}s`;
+      document.body.appendChild(particle);
+    }
+
+    async function typeLine(line) {
+      for (const char of line) {
+        cursor.insertAdjacentText("beforebegin", char);
+        await new Promise(r => setTimeout(r, typeSpeed));
+      }
+      const br = document.createElement("br");
+      cursor.insertAdjacentElement("beforebegin", br);
+    }
+
+    async function printLyrics() {
+      await new Promise(r => setTimeout(r, 1500));
+      for (let i = 0; i < lyrics.length; i++) {
+        await typeLine(lyrics[i]);
+        await new Promise(r => setTimeout(r, delays[i] || lineDelayDefault));
+      }
+      cursor.style.display = "none";
+    }
+
+    printLyrics();
+  </script>
+</body>
+</html>
