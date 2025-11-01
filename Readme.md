@@ -79,30 +79,20 @@ Add a link to the new song in index.html:
 html
 
     <a href="tera_zikr.html" class="song">Tera Zikr</a>
-🧠 Technologies Used
-Technology	Purpose
-HTML5	Structure of lyric and homepage files
-CSS3	Styling, gradients, animations, and layout
-JavaScript (ES6)	Typewriter effect and delay control
-Google Fonts	Modern and elegant typography
-Font Awesome / Emojis	Visual enhancement
+# 🧠 Technologies Used
+**Technology Purpose**
+    HTML5	Structure of lyric and homepage files
+    CSS3	Styling, gradients, animations, and layout
+    JavaScript (ES6)	Typewriter effect and delay control
+    Google Fonts	Modern and elegant typography
+    Font Awesome / Emojis	Visual enhancement
 
-💡 Customization Tips
-Want To...	How To Do It
+💡 Customization Tips Want To...	How To Do It
 🎨 Change background	Edit the background property in CSS (linear-gradient, radial-gradient, or image)
 ⏱ Adjust timing	Update typeSpeed or delays array in JS
 💫 Add sound	Include an <audio> element with controls
 🪞 Use global styles	Move common CSS to style.css
 🧠 Use shared JS	Move the animation code into script.js and import it
-
-🎬 Demo Preview
-You can include a preview GIF or screenshot of your homepage and lyric animation here.
-
-scss
-Copy code
-![Lyrical Animation Preview](assets/demo.gif)
-Example:
-
 🧑‍🎤 Example Songs Included
 🎧 Jaane Na Tu — Soft romantic vibe with yellow glow
 
@@ -117,13 +107,11 @@ Example:
 🎶 Sun Saathiya — Soft pastel and dreamy glow
 
 🌐 Live Demo
-🔗 (Optional) — Add this after you host your project
-View Live on GitHub Pages →
+🔗 View Live on GitHub Pages → https://adityagaikwad03.github.io/Lyrical_Project/
 
 🧑‍💻 Author
 👤 Developed by: Aditya Gaikwad
 💛 Creative web designer passionate about bringing art and code together.
-
 🪩 License
 This project is licensed under the MIT License —
 You’re free to modify, distribute, and use it for your own projects.
