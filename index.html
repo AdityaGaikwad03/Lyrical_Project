@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lyrical Project 🎶</title>
+  <style>
+    /* 🌌 General Page Setup */
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ✨ Header */
+    h1 {
+      font-size: 2.5rem;
+      color: #ffcc00;
+      text-shadow: 0 0 20px rgba(255, 204, 0, 0.7);
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00; }
+      to { text-shadow: 0 0 25px #ff9900, 0 0 50px #ffcc00; }
+    }
+
+    /* 🎵 Song Grid */
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 90%;
+      max-width: 900px;
+    }
+
+    /* 🎧 Song Card */
+    .song {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      font-size: 1.1rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .song:hover {
+      transform: translateY(-8px) scale(1.05);
+      background: rgba(255, 204, 0, 0.15);
+      box-shadow: 0 0 30px rgba(255, 204, 0, 0.3);
+      color: #ffcc00;
+    }
+
+    /* 💫 Footer */
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.9rem;
+      color: #aaa;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎶 Lyrical Project 🎶</h1>
+
+  <div class="song-grid">
+    <a href="JaneNaTu.html" class="song">Jaane Na Tu</a>
+    <a href="PalPal.html" class="song">Pal Pal</a>
+    <!-- <a href="tum_hi_ho.html" class="song">Tum Hi Ho</a>
+    <a href="kesariya.html" class="song">Kesariya</a>
+    <a href="raabta.html" class="song">Raabta</a>
+    <a href="sun_sathiya.html" class="song">Sun Saathiya</a> -->
+  </div>
+
+  <footer>
+    Made with 💛 by <a href="https://github.com/AdityaGaikwad03/Lyrical_Project" target="_blank">Aditya Gaikwad</a>
+  </footer>
+</body>
+</html>
